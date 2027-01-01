@@ -90,9 +90,9 @@ footer{background:linear-gradient(var(--ivory),var(--champ));padding:40px 24px 4
   <p class="kn" style="color:var(--gold);font-size:14px;font-weight:600">॥ ಮಂಗಳಂ ಭಗವಾನ್ ವಿಷ್ಣುಃ ॥</p>
   <h3 class="script" style="font-size:38px">With Divine Blessings</h3>
   <p class="serif" style="font-style:italic;font-size:17px;color:var(--warm);margin-top:4px;line-height:1.5">Soliciting your gracious presence and heartfelt blessings on the auspicious occasion of the marriage of our beloved children</p>
-  <div class="fam"><span class="eyebrow">The Groom</span><h4 class="script" style="font-size:32px">Vijeth</h4><p class="serif" style="font-size:15px;color:var(--warm)">Beloved Son of<br><b style="color:var(--ink)">Sri Rajeeva Shetty</b> &amp; <b style="color:var(--ink)">Smt. Sunanda Shetty</b></p><p class="serif" style="font-size:13px;color:var(--warm);line-height:1.5;margin-top:6px"><b style="color:var(--ink)">G/S/o.</b> Bala Thota House Late Neelaya Shetty &amp; Yekkar Hosamane Late Narayan Shetty<br><b style="color:var(--ink)">N/o.</b> Shibaroor Keremane Shri Harish N Shetty</p></div>
+  <div class="fam"><span class="eyebrow">The Groom</span><h4 class="script" style="font-size:32px">Vijeth</h4><p class="serif" style="font-size:15px;color:var(--warm)">Beloved Son of<br><b style="color:var(--ink)">Sri Rajeeva Shetty</b> &amp; <b style="color:var(--ink)">Smt. Sunanda Shetty</b></p></div>
   <div class="script" style="font-size:26px;color:var(--gold);margin-top:8px">&amp;</div>
-  <div class="fam" style="margin-top:0"><span class="eyebrow">The Bride</span><h4 class="script" style="font-size:32px">Raveena</h4><p class="serif" style="font-size:15px;color:var(--warm)">Beloved Daughter of<br><b style="color:var(--ink)">Sri Chandra Moolya</b> &amp; <b style="color:var(--ink)">Smt. Kushala Moolya</b></p><p class="serif" style="font-size:13px;color:var(--warm);line-height:1.5;margin-top:6px"><b style="color:var(--ink)">N/o.</b> Moodubelle Shri Loku Bangera</p></div>
+  <div class="fam" style="margin-top:0"><span class="eyebrow">The Bride</span><h4 class="script" style="font-size:32px">Raveena</h4><p class="serif" style="font-size:15px;color:var(--warm)">Beloved Daughter of<br><b style="color:var(--ink)">Sri Chandra Moolya</b> &amp; <b style="color:var(--ink)">Smt. Kushala Moolya</b></p></div>
 </div></section>
 
 <section class="s rev"><div class="card">
@@ -184,11 +184,17 @@ tick();setInterval(tick,1000);
 document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>{const[t,s,e,l]=b.dataset.ics.split('|');
 const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+s,'DTEND:'+e,'SUMMARY:Vijeth & Raveena - '+t,'LOCATION:'+l,'END:VEVENT','END:VCALENDAR'].join('\r\n');
 try{const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='event.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);toast('Calendar event downloaded')}catch(x){toast('Could not download on this device')}});
-/* RSVP wall (per-device) */
-const def=[{n:'Prashanth & Deepa Shetty',a:'Joyfully Attending',g:'3',m:'Heartiest congratulations Vijeth & Raveena! May Goddess Durgaparameshwari bless your union.'},{n:'Suresh Moolya & Family',a:'Joyfully Attending',g:'4',m:'So excited to celebrate this wonderful milestone with both families!'},{n:'Ananya Hegde',a:'With Blessings',g:'2',m:'Wishing the gorgeous couple a lifetime of love and beautiful memories!'}];
-const get=()=>{try{return JSON.parse(localStorage.getItem('vr_bl')||'null')||def}catch(e){return def}};
-function draw(){const a=get();$('bc').textContent=a.length+' Wishes';$('bl').innerHTML=a.map(i=>`<div class="bl"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:12px">${esc(i.n)}</b><span style="font-size:10px;background:var(--champ);padding:2px 8px;border-radius:99px;font-weight:600">${esc(i.a)} (${esc(i.g)})</span></div><p class="serif" style="font-size:15px;color:var(--warm);margin-top:6px">“${esc(i.m)}”</p></div>`).join('')}
-$('rsvp').onsubmit=e=>{e.preventDefault();const n=$('gn').value.trim();if(!n)return;const a=get();a.unshift({n,a:$('ga').value,g:$('gc').value,m:$('gm').value.trim()||'Wishing Vijeth & Raveena a lifetime of happiness!'});try{localStorage.setItem('vr_bl',JSON.stringify(a))}catch(x){}draw();e.target.reset();toast('Thank you, '+n+'! Your blessing is posted.')};draw();
+/* Shared RSVP wall */
+const API='https://script.google.com/macros/s/AKfycbztXh5z4mpZBwXZycgGtjidf1-Vp17AvVXKEDGavRhU2o16lBpLdXd4OZMPkR9TIFz3/exec';
+function draw(a){$('bc').textContent=a.length+' Wishes';$('bl').innerHTML=a.map(i=>`<div class="bl"><b style="font-size:12px">${esc(i.name)}</b><p class="serif" style="font-size:15px;color:var(--warm);margin-top:6px">“${esc(i.message)}”</p></div>`).join('')}
+function load(){fetch(API+'?_='+Date.now()).then(r=>r.json()).then(draw).catch(()=>{$('bc').textContent='Unable to load'})}
+$('rsvp').onsubmit=async e=>{e.preventDefault();const f=e.target,n=$('gn').value.trim();if(!n)return;
+const d={name:n,attendance:$('ga').value,guests:$('gc').value,events:[...document.querySelectorAll('input[name="ev"]:checked')].map(x=>x.value).join(', '),message:$('gm').value.trim()||'Wishing Vijeth & Raveena a lifetime of happiness!'};
+const btn=f.querySelector('button');btn.disabled=true;
+try{await fetch(API+'?'+new URLSearchParams(d),{method:'POST',mode:'no-cors',body:JSON.stringify(d)});f.reset();toast('Thank you, '+n+'! Your RSVP has been sent.');setTimeout(load,1800)}
+catch(x){toast('Could not send. Please check your internet and try again.')}
+finally{btn.disabled=false}};
+load();setInterval(load,60000);
 /* copy */
 $('copyBtn').onclick=()=>{const t='🌸 Shubha Vivaha 🌸\n\nYou are cordially invited to the wedding of Vijeth (S/o Sri Rajeeva Shetty & Smt. Sunanda Shetty) & Raveena (D/o Sri Chandra Moolya & Smt. Kushala Moolya).\n\n🌼 Haldi & Mehndi: Fri, 19th Feb 2027, 5:00 PM, Ganga Vihar, Near Sri Kodamanittaya Kshetra\n🛕 Muhurtham: Sun, 21st Feb 2027, 12:00 Noon, Jnana Mandir, Bappanadu Shree Durgaparameshwari Temple, Mulki\n🥂 Reception & Dinner: Sun, 21st Feb 2027, 7:00 PM, Chawadi Banquet Hall, Surathkal, Mangaluru';
 const ok=()=>toast('Invitation details copied for WhatsApp!');
